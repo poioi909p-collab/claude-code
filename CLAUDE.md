@@ -38,3 +38,11 @@ must set no permission mode at all. Do not skip or weaken the check.
 
 Keep each workflow's `permissions:` block minimal, and never print tokens or
 environment variables in workflow logs.
+
+## Notify the user when work is done
+
+When you finish a task the user asked for, send a push notification with the
+`PushNotification` tool (load it with ToolSearch if it is deferred). Lead with
+the result in one short line, e.g. "PR #12 opened, tests pass" or "build failed:
+2 auth tests". The user gives instructions from their phone and wants to know
+when work completes.
