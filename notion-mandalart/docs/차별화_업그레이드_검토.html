@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>굴러가는 만다라트 — 차별화·업그레이드 검토</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --purple:#6d28d9; --pbg:#f5f3ff;
+          --red:#b91c1c; --rbg:#fef2f2; --amber:#b45309; --abg:#fffbeb; --green:#047857; --gbg:#ecfdf5; --blue:#1d4ed8; --bbg:#eff6ff; }
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Sans KR", "WenQuanYi Zen Hei", sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.62; margin: 0; }
+  h1 { font-size: 22pt; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.5px; }
+  h2 { font-size: 14pt; font-weight: 800; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+  h3 { font-size: 11.5pt; font-weight: 700; margin: 16px 0 6px; break-after: avoid; }
+  p { margin: 6px 0; }
+  .sub { color: var(--muted); font-size: 10pt; }
+  .cover { padding: 18px 20px; border-radius: 12px; background: linear-gradient(135deg,#ede9fe,#e0f2fe); margin-bottom: 14px; }
+  .tag { display:inline-block; font-size: 8.5pt; padding: 1px 8px; border-radius: 999px; font-weight: 700; }
+  .hi { background: var(--rbg); color: var(--red); } .mid { background: var(--abg); color: var(--amber); } .lo { background: var(--gbg); color: var(--green); }
+  .box { border-radius: 10px; padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+  .b-purple { background: var(--pbg); border-left: 4px solid var(--purple); }
+  .b-red { background: var(--rbg); border-left: 4px solid var(--red); }
+  .b-green { background: var(--gbg); border-left: 4px solid var(--green); }
+  .b-blue { background: var(--bbg); border-left: 4px solid var(--blue); }
+  .b-gray { background: #f9fafb; border-left: 4px solid #9ca3af; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.2pt; }
+  th, td { border: 1px solid var(--line); padding: 6px 7px; vertical-align: top; text-align: left; }
+  th { background: #f3f4f6; font-weight: 700; }
+  tr { break-inside: avoid; }
+  ul, ol { margin: 4px 0 6px 18px; padding: 0; } li { margin: 2px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+  .card b.t { display:block; margin-bottom: 4px; }
+  .num { display:inline-block; width: 20px; height: 20px; line-height: 20px; text-align:center; border-radius: 50%; background: var(--ink); color:#fff; font-size: 8.5pt; font-weight:700; margin-right:6px; }
+  .pb { break-before: page; }
+  .small { font-size: 8.8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>굴러가는 만다라트<br>겹치는 부분 정리와 업그레이드 방안</h1>
+  <p class="sub">참고 템플릿(이이웍스 「올인원 라이프 노션」, 판매 페이지 기준)과 비교 · 2026년 12월</p>
+</div>
+
+<div class="box b-gray small">
+  <b>먼저 알아 두실 점</b> — 이 문서는 법률 자문이 아니에요. 템플릿을 <b>판매하거나 공개 배포</b>할 계획이면, 출시 전에 변호사나 변리사에게 한 번 확인받으세요. 비교는 참고 템플릿의 <b>판매 페이지 글</b>만 보고 했어요. 그 템플릿의 실제 노션 화면이나 이미지는 보지 못했고, 그쪽 글·이미지·아이콘은 하나도 가져다 쓰지 않았어요.
+</div>
+
+<h2>1. 결론부터</h2>
+<div class="box b-purple">
+  <ul>
+    <li><b>만다라트, OKR, 아이젠하워 매트릭스, 라이프 휠, 주간 회고</b> 같은 방법론은 누구나 쓰는 <b>아이디어</b>라 그 자체로는 저작권 대상이 아니에요. 그래서 기능 대부분은 문제가 될 가능성이 낮아요.</li>
+    <li>다만 지난번 "참고해서 바꾸기" 때 <b>메뉴 구성과 이름, 순서</b>를 그쪽과 비슷하게 맞춘 곳이 있어요. 특히 <b>홈 탭 5개 이름</b>은 거의 같아요. 이런 "선택과 배열"이 비슷하면 <b>편집저작물</b>이나 <b>부정경쟁방지법(남의 성과물 무단 사용)</b> 쪽에서 말이 나올 수 있으니, 먼저 바꾸는 게 좋아요.</li>
+    <li>더 좋은 방법은 <b>원래 강점을 앞세우는 것</b>이에요. 9×9 자동 보드, 히트맵, 오늘 할 몫 자동 계산, 작년 해부, 재시작 센터, "작년 이맘때" 비교는 참고 템플릿에 없는 우리만의 기능이에요. 화면 구조를 이쪽 중심으로 다시 짜면 위험도 사라지고 상품성도 올라가요.</li>
+  </ul>
+</div>
+
+<h2>2. 무엇이 보호되고 무엇이 자유인가</h2>
+<div class="grid2">
+  <div class="card"><b class="t">✅ 자유롭게 써도 되는 것 (아이디어·방법)</b>
+    <ul>
+      <li>만다라트·OKR·SMART·아이젠하워·GTD 수신함 같은 방법론</li>
+      <li>"오늘/이번 주/이번 달"처럼 누구나 쓰는 시간 구분</li>
+      <li>노션 기본 기능: 탭, 갤러리, 수식, 진행 바, 관계형</li>
+      <li>"진행률에 따라 메시지가 바뀐다" 같은 기능 아이디어</li>
+    </ul>
+  </div>
+  <div class="card"><b class="t">⚠️ 조심해야 하는 것 (표현·성과물)</b>
+    <ul>
+      <li>글(설명문, 질문 문구), 배너·아이콘·도식 이미지</li>
+      <li>메뉴·탭·단계를 <b>어떤 이름으로, 어떤 순서로</b> 묶었는지가 거의 같은 경우 (편집저작물)</li>
+      <li>상품 이름, 판매 페이지 문구, 상세 이미지 구성</li>
+      <li>남이 공들여 만든 상품을 통째로 비슷하게 만드는 것 (부정경쟁방지법 제2조 제1호 카목)</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. 겹치는 부분과 고칠 방향</h2>
+<p class="small">위험도는 "판매할 때 문제 될 가능성"을 대략 나눈 것이에요. <span class="tag hi">높음</span> 출시 전에 꼭 바꾸기 · <span class="tag mid">중간</span> 바꾸는 걸 추천 · <span class="tag lo">낮음</span> 일반 방법론이라 그대로 둬도 됨</p>
+<table>
+  <tr><th style="width:17%">우리 기능</th><th style="width:22%">참고 템플릿에서 겹치는 점</th><th style="width:9%">위험도</th><th>이렇게 바꾸기</th></tr>
+  <tr><td><b>홈 탭 5개</b><br>오늘 · 이번 주 · 이번 달 · 나의 삶 · 한눈에</td><td>홈 탭 5개 이름과 순서가 거의 같음</td><td><span class="tag hi">높음</span></td><td>탭을 없애고 <b>"9칸 대시보드"</b> 한 화면으로 바꾸기: 가운데 오늘 할 몫, 둘레 8칸 = 세부목표별 오늘 상태. 탭이 꼭 필요하면 3개로 줄이고 이름도 바꾸기 (예: 🔥 지금 굴릴 것 · 🧭 이번 판 · 🪞 돌아보기)</td></tr>
+  <tr><td><b>라이프 디자인 STEP 0~5</b></td><td>"STEP 0 라이프 스캔(수레바퀴·핵심 가치·이상적인 하루) → 1 만다라트 → 2 우선순위 → 3 실행 단위 → 4 루틴 → 5 SMART·OKR" 순서가 상당 부분 같음</td><td><span class="tag hi">높음</span></td><td>우리 흐름으로 다시 짜기: <b>① 작년 해부 → ② 지금 점수 → ③ 만다라트 → ④ 첫 2칸 고르기</b>, 4단계로. "STEP" 대신 다른 이름(예: 판 짜기 1~4). "핵심 가치 5"와 "이상적인 하루"는 빼거나 <b>"6개월 뒤 나에게 쓰는 한 줄 편지"</b>처럼 다른 형식으로</td></tr>
+  <tr><td><b>습관 체크 탭</b><br>매일 습관 · 주간·월간 루틴 · 습관 관리</td><td>ROUTINES 3탭(매일 습관 · 주간 루틴 · 습관 관리)과 이름이 같음</td><td><span class="tag mid">중간</span></td><td>우리 강점 중심으로 이름 바꾸기: <b>🟩 히트맵 · 🔥 오늘 할 몫 · 💤 멈춘 칸 · 📅 30일</b></td></tr>
+  <tr><td><b>프로젝트 탭</b><br>진행 · 대기 · 완료 · 타임라인 · KR</td><td>Project 4탭(진행 · 대기 · 완료 · 타임라인), 프로젝트 → KR → 할 일 구조</td><td><span class="tag mid">중간</span></td><td>OKR 구조는 일반 방법론이라 괜찮아요. 탭 이름과 순서만 바꾸고, <b>"만다라트 칸 ↔ 프로젝트"</b> 연결을 앞에 내세우기 (예: 칸별 프로젝트 보드)</td></tr>
+  <tr><td><b>일간·주간·월간·분기 저널</b></td><td>Daily/Weekly/Monthly/Quarterly Journal 구성</td><td><span class="tag lo">낮음</span></td><td>흔한 구성이에요. 우리만의 <b>월간 스냅샷 → 작년 이맘때 비교</b>를 강조하면 충분해요</td></tr>
+  <tr><td><b>우선순위 매트릭스</b></td><td>아이젠하워 매트릭스</td><td><span class="tag lo">낮음</span></td><td>일반 방법론. 그대로 둬도 됨</td></tr>
+  <tr><td><b>메모함</b></td><td>통합 메모 시스템 / Inbox</td><td><span class="tag lo">낮음</span></td><td>GTD 수신함은 흔한 개념. 그대로 둬도 됨</td></tr>
+  <tr><td><b>응원 문구</b> (달성률 구간별)</td><td>단계별로 바뀌는 메시지와 진행 링</td><td><span class="tag lo">낮음</span></td><td>기능 아이디어는 자유. 문구는 우리가 직접 쓴 것이니 그대로. 링 대신 <b>만다라트 9칸 색</b>으로 보여 주면 더 차별화돼요</td></tr>
+  <tr><td><b>루트 탭 메뉴</b></td><td>탭 블록으로 메뉴를 한곳에 정리</td><td><span class="tag lo">낮음</span></td><td>노션 기본 기능이라 괜찮지만, 홈과 함께 바꾸면 전체 인상이 확실히 달라져요</td></tr>
+  <tr><td><b>모바일 페이지</b></td><td>모바일·패드 전용 페이지</td><td><span class="tag lo">낮음</span></td><td>흔한 구성. 그대로 둬도 됨</td></tr>
+  <tr><td><b>판매 문구</b> (앞으로)</td><td>"8가지 이론 통합", "갓생", 할인 카운트다운, BEFORE→AFTER 구성</td><td><span class="tag mid">중간</span></td><td>상세페이지를 만들 때 같은 말투·구성은 피하기. 우리 메시지 예: <b>"써두고 안 보는 만다라트 말고, 매일 굴러가는 만다라트"</b></td></tr>
+</table>
+
+<div class="box b-green">
+  <b>이미 정리된 것</b> — 라이프 디자인 안내에 있던 "회색은 채울 곳, 다 채우면 초록" 표기는 참고 템플릿 설명과 비슷해서 이전 수정 때 뺐어요.
+</div>
+
+<h2 class="pb">4. 우리만의 강점 (여기를 앞세우기)</h2>
+<table>
+  <tr><th style="width:24%">기능</th><th>무엇이 다른가</th></tr>
+  <tr><td>🗺️ 9×9 자동 보드 + 히트맵</td><td>표에 쓰기만 하면 81칸 보드가 그려지고, 칸마다 🟩🟨⬜💤 색으로 상태가 보여요. 만다라트를 "한 장 그림"이 아니라 <b>살아 있는 대시보드</b>로 만든 게 핵심이에요.</td></tr>
+  <tr><td>🔥 오늘 할 몫 자동 계산</td><td>주 3회 같은 목표를 이번 주 남은 날로 나눠 "오늘 꼭 / 여유"를 골라 줘요.</td></tr>
+  <tr><td>🌱 최소 행동</td><td>안 되는 날 1분 버전도 1회로 쳐서 기록이 끊기지 않게 해요.</td></tr>
+  <tr><td>🔍 작년 목표 해부</td><td>실패를 설계·실행·환경으로 나눠 주원인과 처방을 자동으로 보여 줘요.</td></tr>
+  <tr><td>🔄 재시작 센터</td><td>멈춘 칸을 수식이 찾아내고, 재시작한 날부터 달성률을 새로 세요.</td></tr>
+  <tr><td>📊 작년 이맘때 비교</td><td>월간 스냅샷으로 "같은 시점 31% → 지금 38% ▲7%p"처럼 비교해요.</td></tr>
+  <tr><td>💸 0원 라이브러리</td><td>돈이 들지 않는 실천항목 후보 수백 개에 모두 최소 행동이 붙어 있어요.</td></tr>
+</table>
+
+<h2>5. 업그레이드 방안</h2>
+<h3>A. 바로 할 것 (차별화와 위험 해소)</h3>
+<div class="grid2">
+  <div class="card"><b class="t"><span class="num">1</span>홈 = 9칸 대시보드</b>탭 5개를 없애고 3×3 카드로 바꿔요. 가운데 = 오늘 할 몫과 기록, 둘레 8칸 = 세부목표별 진행 바·오늘 상태. 한눈에 "만다라트 템플릿"이라는 정체성이 보여요.</div>
+  <div class="card"><b class="t"><span class="num">2</span>판 짜기 4단계</b>라이프 디자인을 <b>작년 해부 → 지금 점수 → 만다라트 → 첫 2칸</b>으로 줄여요. 우리 고유 기능(해부)에서 시작하니 순서부터 달라져요.</div>
+  <div class="card"><b class="t"><span class="num">3</span>탭·메뉴 이름 바꾸기</b>습관·프로젝트·루트 탭 이름을 우리 말투로 통일해요(위 표 참고).</div>
+  <div class="card"><b class="t"><span class="num">4</span>쓸모없는 것 정리</b>설정 없이는 평평하게만 보이는 "계층" 탭, 거의 안 쓰는 "기분 보드"·"인증 사진", 세 군데로 나뉜 우선순위 표시(할 일·세부목표·프로젝트)를 정리해요.</div>
+</div>
+
+<h3>B. 다음 버전 (상품성 올리기)</h3>
+<table>
+  <tr><th style="width:24%">아이디어</th><th>내용</th><th style="width:16%">노션 무료 기능으로 가능?</th></tr>
+  <tr><td>🎮 칸 레벨업</td><td>실천항목마다 누적 횟수에 따라 🌱 → 🌿 → 🌳 → 🏅 단계가 올라가는 수식. 히트맵보다 동기 부여가 커요.</td><td>✅ 수식</td></tr>
+  <tr><td>🧯 재시작 연속 기록</td><td>"빠진 날"이 아니라 <b>"다시 시작한 횟수"</b>를 성과로 세는 배지. 우리 메시지("빠진 날보다 다시 한 날")와 맞아요.</td><td>✅ 롤업</td></tr>
+  <tr><td>⚡ 컨디션 ↔ 실행률</td><td>한 줄 저널의 기분과 그 주 실행률을 나란히 보여 줘서, 어떤 날 잘 굴러가는지 알게 해 줘요.</td><td>✅ 롤업·수식</td></tr>
+  <tr><td>📄 분기 리포트 페이지</td><td>분기마다 성적표·라이프 휠 변화·최고의 칸·멈춘 칸을 한 장으로. 비교 대시보드의 스냅샷을 활용해요.</td><td>✅ 링크된 뷰</td></tr>
+  <tr><td>🖨️ 인쇄용 9×9 시트</td><td>노션 밖에서도 쓸 수 있는 A4 만다라트 시트(PDF). 상세페이지 증정품으로도 좋아요.</td><td>별도 PDF</td></tr>
+  <tr><td>🪶 라이트판 / 풀판</td><td>무료 블록 한도에 맞춘 <b>라이트판</b>(샘플·라이브러리 없음, 라이브러리는 CSV로 제공)과 <b>풀판</b>을 나눠 팔기.</td><td>✅ 복제본 2개</td></tr>
+  <tr><td>🎨 우리만의 디자인 자산</td><td>직접 만든 커버 6~8장, 아이콘 세트, 9칸 색 규칙. 남의 이미지를 쓰지 않는 게 가장 확실한 차별화예요.</td><td>이미지 제작</td></tr>
+</table>
+
+<h2>6. 출시 전 체크리스트</h2>
+<ol>
+  <li>홈 탭 구조 변경 (9칸 대시보드 또는 탭 3개와 새 이름) — <span class="tag hi">필수</span></li>
+  <li>라이프 디자인 단계 수·이름·순서 변경 (판 짜기 4단계) — <span class="tag hi">필수</span></li>
+  <li>습관·프로젝트·루트 탭 이름 변경 — <span class="tag mid">추천</span></li>
+  <li>쓸모없는 뷰 정리 (계층 · 기분 보드 · 인증 사진 · 겹치는 우선순위) — <span class="tag mid">추천</span></li>
+  <li>상세페이지 문구·이미지를 직접 쓰고 만들기 (참고 템플릿 말투·구성 피하기) — <span class="tag mid">추천</span></li>
+  <li>상품명 "굴러가는 만다라트" 상표 검색 (키프리스 kipris.or.kr) — <span class="tag lo">확인</span></li>
+  <li>판매 전 법률 전문가에게 한 번 확인 — <span class="tag lo">확인</span></li>
+</ol>
+
+<div class="box b-blue">
+  <b>다음 단계</b> — 원하시면 위 A안(홈 9칸 대시보드, 판 짜기 4단계, 탭 이름 변경, 쓸모없는 기능 정리)을 노션에 바로 적용할게요. 노션 무료 한도 유예가 끝나서, 적용하려면 먼저 <b>노션 업그레이드</b>가 필요해요.
+</div>
+
+</body>
+</html>
