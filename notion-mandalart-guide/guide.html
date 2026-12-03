@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>굴러가는 만다라트 — 사용 설명서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 14mm 13mm; }
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb;
+    --today:#ea580c; --todaybg:#fff7ed; --plan:#7c3aed; --planbg:#f5f3ff; --look:#92400e; --lookbg:#fdf6ec; --start:#0369a1; --startbg:#f0f9ff; --box:#64748b; --boxbg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Sans KR", "WenQuanYi Zen Hei", "Noto Color Emoji", sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 24pt; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.5px; }
+  h2 { font-size: 14pt; font-weight: 800; margin: 12px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+  h3 { font-size: 11.5pt; font-weight: 700; margin: 14px 0 6px; break-after: avoid; }
+  p { margin: 5px 0; }
+  .sub { color: var(--muted); }
+  .small { font-size: 8.6pt; color: var(--muted); }
+  .cover { padding: 26px 24px; border-radius: 14px; background: linear-gradient(135deg,#ffedd5,#ede9fe 50%,#e0f2fe); margin-bottom: 14px; }
+  .box { border-radius: 10px; padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+  .b-ink { background:#111827; color:#fff; }
+  .b-gray { background:#f9fafb; border-left: 4px solid #9ca3af; }
+  .b-warn { background:#fef2f2; border-left: 4px solid #dc2626; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 8.6pt; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #f3f4f6; font-weight: 700; }
+  tr { break-inside: avoid; }
+  ul, ol { margin: 4px 0 6px 18px; padding: 0; } li { margin: 2px 0; }
+  .pb { break-before: page; }
+  .avoid { break-inside: avoid; }
+  .rooms { display:grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin: 10px 0; }
+  .room { border-radius: 10px; padding: 8px; break-inside: avoid; min-height: 140px; }
+  .room .ic { font-size: 16pt; line-height: 1; }
+  .room .nm { font-weight: 800; font-size: 10.5pt; margin: 4px 0 2px; }
+  .room .fq { font-size: 8.2pt; font-weight: 700; display:inline-block; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,.8); margin-bottom: 4px; }
+  .room .q { font-size: 8.6pt; }
+  .r-today { background: var(--todaybg); border: 2px solid var(--today); }
+  .r-plan { background: var(--planbg); border: 1px solid var(--plan); }
+  .r-look { background: var(--lookbg); border: 1px solid var(--look); }
+  .r-start { background: var(--startbg); border: 1px solid var(--start); }
+  .r-box { background: var(--boxbg); border: 1px dashed var(--box); }
+  .room-head { display:flex; align-items:center; gap:10px; padding: 10px 14px; border-radius: 10px; margin: 6px 0 10px; break-after: avoid; }
+  .room-head .ic { font-size: 22pt; }
+  .room-head .t { font-size: 15pt; font-weight: 800; }
+  .room-head .m { font-size: 9pt; color: var(--muted); }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* ---------- 예시 화면 (노션 화면 모형) ---------- */
+  .shot { border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); margin: 8px 0 4px; break-inside: avoid; background:#fff; }
+  .shot .chrome { background:#f3f4f6; border-bottom:1px solid #e5e7eb; padding: 5px 10px; font-size: 8pt; color:#6b7280; display:flex; gap:6px; align-items:center; }
+  .shot .chrome i { width:8px; height:8px; border-radius:50%; display:inline-block; background:#d1d5db; }
+  .shot .body { display:flex; }
+  .shot .side { width: 150px; background:#fbfbfa; border-right:1px solid #eee; padding: 8px 6px; font-size: 8.4pt; color:#37352f; flex: none; }
+  .shot .side div { padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+  .shot .side .on { background:#ebebea; font-weight:700; }
+  .shot .side .ind { padding-left: 18px; color:#6b6b6b; }
+  .shot .page { flex:1; padding: 10px 14px 12px; font-size: 8.6pt; color:#37352f; min-width:0; }
+  .shot .ttl { font-size: 15pt; font-weight: 800; margin: 2px 0 6px; }
+  .cap { font-size: 8.4pt; color: var(--muted); text-align:center; margin: 2px 0 12px; }
+  .callout { border-radius: 5px; padding: 5px 8px; margin: 4px 0 6px; font-size: 8.5pt; }
+  .y { background:#fbf3db; } .o { background:#fbecdd; } .p { background:#f6f3f9; } .br { background:#f4eeee; } .g { background:#f1f1ef; } .gr { background:#edf3ec; } .pk { background:#faf1f5; } .bl { background:#e7f3f8; }
+  .ncard { border:1px solid #e9e9e7; border-radius: 5px; padding: 5px 6px; background:#fff; font-size: 8.1pt; line-height: 1.45; }
+  .ncard b { display:block; font-size: 8.6pt; }
+  .ncard.center { background:#fff7ed; border:1.5px solid var(--today); }
+  .n3 { display:grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 5px; }
+  .n3e { display:grid; grid-template-columns: repeat(3,1fr); gap: 5px; }
+  .ntab { display:flex; gap: 2px; margin: 8px 0 0; }
+  .ntab span { font-size: 8pt; padding: 2px 8px; border-bottom: 2px solid transparent; color:#787774; }
+  .ntab span.on { border-color:#37352f; color:#37352f; font-weight:700; }
+  .npane { border-top: 1px solid #e9e9e7; padding-top: 6px; }
+  .nt { width:100%; border-collapse: collapse; font-size: 8pt; margin: 3px 0 4px; }
+  .nt th, .nt td { border: none; border-bottom: 1px solid #efefed; padding: 3px 5px; }
+  .nt th { background: none; color:#787774; font-weight: 500; }
+  .tag { display:inline-block; padding: 0 5px; border-radius: 3px; font-size: 7.6pt; }
+  .t-r { background:#ffe2dd; } .t-y { background:#fdecc8; } .t-g { background:#dbeddb; } .t-b { background:#d3e5ef; } .t-gy { background:#e3e2e0; } .t-p { background:#e8deee; }
+  .mini { display:grid; grid-template-columns: repeat(3, 14px); gap: 1px; font-size: 9pt; line-height: 14px; margin: 2px 0; }
+  .add { color:#9b9a97; font-size: 8pt; }
+  .chk { font-size: 8.5pt; margin: 1px 0; }
+  .h3n { font-weight: 700; font-size: 9.4pt; margin: 6px 0 2px; }
+</style>
+</head>
+<body>
+
+<!-- ============ 표지 ============ -->
+<div class="cover">
+  <h1>굴러가는 만다라트 사용 설명서</h1>
+  <p class="sub"><b>새 메뉴 구조 · 의도와 목적 · 방별 기능 · 사용법</b> · 노션 템플릿 · 2026년 12월</p>
+</div>
+
+<div class="box b-ink">
+  <b>한 줄로</b> — 사이드바에는 방 <b>5개</b>만 있어요. 매일은 <b>🔥 오늘 굴리기</b> 하나만 열고, 가운데 칸을 하고, ✅ 기록에 한 줄 쓰면 끝이에요.
+  나머지 방은 매주 · 가끔 · 처음에만 열어요.
+</div>
+
+<div class="rooms">
+  <div class="room r-today"><div class="ic">🔥</div><div class="nm">오늘 굴리기</div><div class="fq">매일 · 1분</div><div class="q">"오늘 뭐 하지?"<br>오늘 할 몫 · 기록 · 할 일 · 메모 · 한 줄 일기<br><b>입력은 전부 여기서</b></div></div>
+  <div class="room r-plan"><div class="ic">🗺️</div><div class="nm">내 만다라트</div><div class="fq">가끔 · 고칠 때</div><div class="q">"무엇을 향해 가지?"<br>9×9 보드 · 칸 편집 · 기간 목표 · 프로젝트</div></div>
+  <div class="room r-look"><div class="ic">🪞</div><div class="nm">돌아보기</div><div class="fq">매주 · 매달</div><div class="q">"잘 굴러가고 있나?"<br>이번 주 · 이번 달 · 다시 굴리기 · 작년 vs 올해</div></div>
+  <div class="room r-start"><div class="ic">🧭</div><div class="nm">판 짜기</div><div class="fq">처음 1번 · 3달마다</div><div class="q">"왜, 어디부터?"<br>작년 해부 → 지금 점수 → 만다라트 → 첫 2칸</div></div>
+  <div class="room r-box"><div class="ic">📦</div><div class="nm">보관함</div><div class="fq">필요할 때만</div><div class="q">추천 라이브러리 · 메모·회고·기록 전체 · 원본 DB · 사용법</div></div>
+</div>
+
+<div class="shot">
+  <div class="chrome"><i></i><i></i><i></i>&nbsp; 굴러가는 만다라트</div>
+  <div class="body">
+    <div class="side">
+      <div class="on">🎯 굴러가는 만다라트</div>
+      <div class="ind">🔥 오늘 굴리기</div>
+      <div class="ind">🗺️ 내 만다라트</div>
+      <div class="ind">🪞 돌아보기</div>
+      <div class="ind">🧭 판 짜기</div>
+      <div class="ind">📦 보관함</div>
+    </div>
+    <div class="page">
+      <div class="ttl">🎯 굴러가는 만다라트</div>
+      <div style="color:#9b9a97;font-weight:700;font-size:11pt">써두고 안 보는 만다라트 말고, 매일 굴러가는 만다라트</div>
+      <div class="callout y">👉 <b>처음이면</b> ① 판 짜기 1 → 4 (30분) → ② 매일 오늘 굴리기</div>
+      <div class="grid2" style="gap:5px">
+        <div class="callout o" style="margin:0">🔥 <b>오늘 굴리기</b> · 매일 · 1분<br>오늘 할 몫 · 기록 · 할 일 · 메모 · 한 줄 일기</div>
+        <div class="callout p" style="margin:0">🗺️ <b>내 만다라트</b> · 가끔 · 고칠 때<br>9×9 보드 · 칸 편집 · 기간 목표 · 프로젝트</div>
+        <div class="callout br" style="margin:0">🪞 <b>돌아보기</b> · 매주 · 매달<br>주간·월간 리뷰 · 히트맵 · 다시 굴리기</div>
+        <div class="callout bl" style="margin:0">🧭 <b>판 짜기</b> · 처음 1번 · 3달마다<br>작년 해부 → 점수 → 만다라트 → 첫 2칸</div>
+      </div>
+      <div class="callout g">📦 <b>보관함</b> · 필요할 때만 · 추천 라이브러리 · 원본 DB · 사용법</div>
+    </div>
+  </div>
+</div>
+<div class="cap">예시 화면 ① 사이드바와 첫 화면 — 방 5개가 자주 여는 순서로 놓여 있어요</div>
+
+<p class="small">※ 예시 화면은 실제 노션 화면을 본뜬 그림이에요. 숫자와 이름은 템플릿 예시 주인공 "지수"의 데이터예요.</p>
+
+<!-- ============ 1. 의도 ============ -->
+<h2 class="pb">1. 의도 — 왜 메뉴를 다시 짰나요</h2>
+
+<p>이전 구조는 <b>페이지 16개</b>를 <b>기능</b>(홈 · 보드 · 모바일 · 할 일 · 습관 · 회고 · 메모함 · 비교 · 해부 · 재시작 …)별로 나눴어요.
+기능이 늘수록 메뉴도 늘어서, 쓰는 사람이 매번 <b>"이건 어디서 하지?"</b>를 기억해야 했어요.</p>
+
+<table>
+  <tr><th style="width:28%">이전의 문제</th><th>실제로 겪는 일</th></tr>
+  <tr><td>기록하는 곳이 4군데</td><td>홈 · 습관 체크 · 할 일 · 모바일 보드 중 어디에 적을지 헷갈려서 결국 안 적게 돼요.</td></tr>
+  <tr><td>같은 표가 여러 페이지에 겹침</td><td>"오늘 할 일" 표가 홈, 할 일, 모바일에 각각 있어요. 링크된 표(뷰)가 약 80개로 늘어 노션 블록 한도에도 불리했어요.</td></tr>
+  <tr><td>"돌아보기"가 3갈래</td><td>비교 대시보드 · 작년 목표 해부 · 재시작 센터가 따로 있어서 주간 리뷰를 어디서 시작할지 몰랐어요.</td></tr>
+  <tr><td>매일 쓰는 곳이 묻힘</td><td>16개 메뉴 사이에서 매일 여는 홈이 다른 메뉴와 같은 무게로 보였어요.</td></tr>
+</table>
+
+<div class="box b-gray">
+  <b>그래서 기준을 바꿨어요.</b> "무슨 기능인가"가 아니라 <b>"언제 여는가"</b>로 나눠요.
+  매일 · 매주 · 가끔 · 처음 — 여는 때가 같으면 같은 방에 둬요. 사람은 기능 이름보다 <b>지금 하려는 일</b>로 찾기 때문이에요.
+</div>
+
+<h3>설계 원칙 6가지</h3>
+<table>
+  <tr><th style="width:24%">원칙</th><th>뜻</th><th style="width:22%">효과</th></tr>
+  <tr><td>① 여는 빈도로 나누기</td><td>매일 / 매주 / 가끔 / 처음으로 방을 나눠요.</td><td>"어디였지?"가 사라짐</td></tr>
+  <tr><td>② 방 하나 = 질문 하나</td><td>오늘 = 뭐 하지? · 만다라트 = 무엇을 향해? · 돌아보기 = 잘 되고 있나? · 판 짜기 = 왜, 어디부터?</td><td>페이지 역할이 안 겹침</td></tr>
+  <tr><td>③ 입력은 한 곳</td><td>기록 · 할 일 · 메모 · 일기는 모두 🔥 오늘에서만 써요. 다른 방은 보기와 고치기만.</td><td>폰에서도 한 페이지로 끝</td></tr>
+  <tr><td>④ 탭 4개 · 클릭 2번</td><td>방마다 탭은 4개까지. 사이드바 → 탭, 2번이면 모든 기능에 닿아요.</td><td>길 잃지 않음</td></tr>
+  <tr><td>⑤ 맨 위에 "지금 할 일"</td><td>모든 방 맨 위에 👉 한 줄. 설명은 접어서 아래로.</td><td>처음 봐도 바로 씀</td></tr>
+  <tr><td>⑥ 우리 말로 메뉴 이름</td><td>9칸, 판 짜기, 다시 굴리기처럼 이 템플릿만의 말로 이름 붙이기</td><td>다른 템플릿과 구분</td></tr>
+</table>
+
+<!-- ============ 2. 목적 ============ -->
+<h2>2. 목적 — 이 템플릿이 하려는 것</h2>
+<p><b>"써두고 안 보는 만다라트"를 "매일 굴러가는 만다라트"로.</b> 계획 → 오늘 행동 → 기록 → 회고 → 다시 계획이 한 흐름으로 이어지게 하는 게 목적이에요.</p>
+<table>
+  <tr><th style="width:24%">목표</th><th>숫자로</th></tr>
+  <tr><td>매일 쓰는 시간</td><td><b>1분</b> — 🔥 오늘 하나만 열고, 가운데 칸 하고, 한 줄 기록</td></tr>
+  <tr><td>기록하는 곳</td><td>4곳 → <b>1곳</b></td></tr>
+  <tr><td>사이드바 메뉴</td><td>16개 → <b>5개</b></td></tr>
+  <tr><td>모든 기능까지</td><td><b>클릭 2번 이내</b></td></tr>
+  <tr><td>링크된 표(뷰)</td><td>약 80개 → <b>약 45개</b> (노션 무료 블록 한도에 유리)</td></tr>
+</table>
+<div class="box b-gray"><b>데이터는 그대로예요.</b> 원본 데이터베이스 12개와 수식은 바꾸지 않았고, 화면(페이지 · 표)만 다시 짰어요. 기존 기록과 샘플은 하나도 사라지지 않았어요.</div>
+
+<!-- ============ 3. 방별 ============ -->
+<h2 class="pb">3. 방별 기능과 사용법</h2>
+
+<!-- 오늘 -->
+<div class="room-head r-today"><span class="ic">🔥</span><div><div class="t">오늘 굴리기</div><div class="m">매일 · 1분 · "오늘 뭐 하지?" · 매일 여는 단 하나의 페이지</div></div></div>
+
+<p><b>목적</b> — 오늘 할 것만 보이고, 1분 안에 기록이 끝나게. 화면 자체가 <b>만다라트 모양</b>이에요: 가운데 = 지금 할 것, 둘레 8칸 = 세부목표 8개의 이번 주 상태.</p>
+
+<div class="shot">
+  <div class="chrome"><i></i><i></i><i></i>&nbsp; 굴러가는 만다라트 / 오늘 굴리기</div>
+  <div class="body"><div class="page">
+    <div class="ttl">🔥 오늘 굴리기</div>
+    <div class="callout o">👉 <b>지금 할 일</b> · 가운데에서 오늘 할 몫을 하고, 했으면 <b>✅ 기록</b>에 한 줄. 끝.</div>
+    <div class="ncard" style="margin-bottom:5px"><b>🎯 6개월 갓생 만들기</b>■■■■□□□□□□ 38% · 🚀 앞서가는 중 (+7%p) · D-142 · "🌿 흐름이 생겼어요" · 작년 이맘때 31% → ▲7%p</div>
+    <div class="n3">
+      <div class="ncard"><b>① 일정한 시간에 자기</b>이번 주 5/5 🟩<br>■■■■■■■□ 🔥</div>
+      <div class="ncard"><b>② 아침 루틴</b>이번 주 3/5 🟨<br>■■■■■□□□</div>
+      <div class="ncard"><b>③ 스마트폰 줄이기</b>이번 주 2/4 🟨<br>■■■□□□□□</div>
+      <div class="ncard"><b>④ 체력 기초</b>이번 주 0/3 ⬜<br><span style="color:#b91c1c">💤 9일째 쉼</span></div>
+      <div class="ncard center">
+        <b style="color:#c2410c">🔥 오늘 할 몫</b>
+        <div class="chk">🔥 오늘 꼭 · 12시 전에 눕기 <span class="add">최소: 폰만 내려놓기</span></div>
+        <div class="chk">🔥 오늘 꼭 · 아침 스트레칭 15분</div>
+        <div class="chk">🙂 여유 · 물 1.5L</div>
+        <div class="chk">🧘 떠올리기 · "잠은 내일의 나에게 주는 선물"</div>
+        <div class="chk">✅ 완료 · 가계부 1분</div>
+        <b style="color:#15803d;margin-top:4px">✅ 기록</b>
+        <table class="nt"><tr><th>실천항목</th><th>날짜</th><th>최소만</th></tr>
+          <tr><td>가계부 1분</td><td>오늘</td><td>☐</td></tr>
+          <tr><td>12시 전에 눕기</td><td>어제</td><td>☑</td></tr></table>
+        <span class="add">＋ 새로 만들기</span>
+      </div>
+      <div class="ncard"><b>⑥ 물 충분히</b>이번 주 4/7 🟨<br>■■■■□□□□</div>
+      <div class="ncard"><b>⑦ 매일 읽기</b>이번 주 6/7 🟩<br>■■■■■■□□ 🔥</div>
+      <div class="ncard"><b>⑧ 가계부</b>이번 주 5/7 🟩<br>■■■■■□□□</div>
+      <div class="ncard"><b>⑨ 감정 기록</b>이번 주 2/7 🟨<br>■■□□□□□□</div>
+    </div>
+    <div class="small" style="margin-top:3px">🟩 충분 · 🟨 조금 · ⬜ 아직 · 💤 오래 멈춤 · ⏸️ 쉬는 칸 — 💤가 보이면 → 돌아보기 › 다시 굴리기</div>
+    <div class="ntab"><span class="on">📋 할 일</span><span>📥 메모</span><span>✍️ 한 줄 일기</span></div>
+    <div class="npane grid2" style="gap:8px">
+      <div><div class="h3n">⭐ 오늘의 3가지</div>
+        <table class="nt"><tr><td>☐ 이력서 경력 칸 수정</td><td><span class="tag t-r">급하고 중요</span></td></tr><tr><td>☐ 러닝화 사이즈 확인</td><td><span class="tag t-y">급함</span></td></tr></table></div>
+      <div><div class="h3n">🔴 밀린 일</div>
+        <table class="nt"><tr><td>☐ 건강검진 예약</td><td style="color:#b91c1c">3일 지남</td></tr></table></div>
+    </div>
+  </div></div>
+</div>
+<div class="cap">예시 화면 ② 🔥 오늘 굴리기 — 가운데가 오늘 할 몫, 둘레 8칸이 세부목표별 이번 주 상태 (예시 데이터: "지수"의 6개월 갓생 만들기)</div>
+
+<div class="grid2">
+<div>
+<h3>들어 있는 기능</h3>
+<table>
+  <tr><th>부분</th><th>하는 일</th></tr>
+  <tr><td>🎯 만다라트 카드</td><td>전체 달성률 · 페이스(🚀/👍/⚠️) · D-day · 작년 이맘때 비교</td></tr>
+  <tr><td>둘레 8칸</td><td>세부목표별 이번 주 실적 · 진행 바 · 💤 방치 경고</td></tr>
+  <tr><td>🔥 오늘 할 몫</td><td>기간 목표 횟수를 남은 날로 나눠 <b>수식이 오늘 할 실천항목을 골라 줘요</b></td></tr>
+  <tr><td>✅ 기록</td><td>한 줄 = 1회. 이게 쌓여 보드 색 · 달성률이 자동으로 바뀌어요</td></tr>
+  <tr><td>📋 할 일 탭</td><td>⭐ 오늘의 3가지 · 오늘 할 일 · 🔴 밀린 일 · 이번 주</td></tr>
+  <tr><td>📥 메모 탭</td><td>떠오른 생각 던져 두기 (정리는 일요일에)</td></tr>
+  <tr><td>✍️ 한 줄 일기 탭</td><td>오늘 한 줄 + 기분 (이전의 "일간 회고")</td></tr>
+</table>
+</div>
+<div>
+<h3>사용법</h3>
+<ol>
+  <li><b>아침</b> — 가운데 <b>🔥 오늘 꼭</b> 항목 확인. 할 일 탭에서 ⭐ 3개 고르기.</li>
+  <li><b>하고 나면</b> — ✅ 기록 표 맨 밑 <b>＋ 새로 만들기</b> → 실천항목 고르기 → 끝.</li>
+  <li><b>바쁜 날</b> — 최소 행동만 하고 <b>최소만 했음</b> 체크. 이것도 1회로 쳐요.</li>
+  <li><b>어제 걸 깜빡했으면</b> — 기록의 <b>날짜</b>만 어제로 바꾸기.</li>
+  <li><b>밤</b> — ✍️ 한 줄 일기에 오늘 한 줄 + 기분.</li>
+  <li><b>둘레에 💤가 보이면</b> — 🪞 돌아보기 › 다시 굴리기로.</li>
+</ol>
+<div class="box b-gray small" style="color:#374151">📱 <b>폰에서</b> — 노션 앱에서 3칸 열이 한 줄로 쌓여요. 이 페이지를 즐겨찾기에 넣어 두면 1초 만에 열려요. 그래서 따로 있던 "모바일 보드"는 없앴어요.</div>
+</div>
+</div>
+
+<!-- 내 만다라트 -->
+<div class="room-head r-plan"><span class="ic">🗺️</span><div><div class="t">내 만다라트</div><div class="m">가끔 · 고칠 때 · "무엇을 향해 가지?" · 목표를 보고 고치는 곳</div></div></div>
+<p><b>목적</b> — 큰 그림(9×9)을 보는 곳이자, 목표 · 기간 · 프로젝트를 <b>고치는</b> 유일한 곳. 매일 열 필요는 없어요.</p>
+
+<div class="shot">
+  <div class="chrome"><i></i><i></i><i></i>&nbsp; 굴러가는 만다라트 / 내 만다라트</div>
+  <div class="body"><div class="page">
+    <div class="ttl">🗺️ 내 만다라트</div>
+    <div class="callout p">👉 <b>지금 할 일</b> · 목표를 바꾸고 싶을 때만 <b>✏️ 칸 편집</b> 탭에서 고치세요. 보기는 첫 탭에서.</div>
+    <div class="ntab"><span class="on">🗺️ 9×9 보드</span><span>✏️ 칸 편집</span><span>📅 기간 목표</span><span>🚀 프로젝트</span></div>
+    <div class="npane n3e">
+      <div class="ncard"><div class="mini"><span>🟩</span><span>🟩</span><span>✅</span><span>🟩</span><span>◆</span><span>🟨</span><span>⬜</span><span>⏸️</span><span>⬜</span></div><b>일정한 시간에 자기</b>■■■■■■■□ 🔥</div>
+      <div class="ncard"><div class="mini"><span>🟨</span><span>🟩</span><span>⬜</span><span>🟨</span><span>◆</span><span>⬜</span><span>⏸️</span><span>⬜</span><span>⬜</span></div><b>아침 루틴</b>■■■■■□□□</div>
+      <div class="ncard"><div class="mini"><span>🟨</span><span>⬜</span><span>🔴</span><span>⬜</span><span>◆</span><span>⬜</span><span>⏸️</span><span>⏸️</span><span>⬜</span></div><b>스마트폰 줄이기</b>■■■□□□□□</div>
+      <div class="ncard"><div class="mini"><span>💤</span><span>💤</span><span>⬜</span><span>⏸️</span><span>◆</span><span>⬜</span><span>⬜</span><span>⬜</span><span>⬜</span></div><b>체력 기초</b>■□□□□□□□ 💤</div>
+      <div class="ncard center" style="text-align:center"><div class="mini" style="margin:2px auto"><span>①</span><span>②</span><span>③</span><span>④</span><span>🎯</span><span>⑥</span><span>⑦</span><span>⑧</span><span>⑨</span></div><b>6개월 갓생 만들기</b>전체 38% · 🚀</div>
+      <div class="ncard"><div class="mini"><span>🟨</span><span>🟩</span><span>⬜</span><span>⬜</span><span>◆</span><span>⬜</span><span>⬜</span><span>⬜</span><span>⬜</span></div><b>물 충분히</b>■■■■□□□□</div>
+      <div class="ncard"><div class="mini"><span>🟩</span><span>🟩</span><span>✅</span><span>⬜</span><span>◆</span><span>⬜</span><span>⬜</span><span>⬜</span><span>⬜</span></div><b>매일 읽기</b>■■■■■■□□ 🔥</div>
+      <div class="ncard"><div class="mini"><span>🟩</span><span>🟨</span><span>⬜</span><span>⬜</span><span>◆</span><span>⬜</span><span>⬜</span><span>⬜</span><span>⬜</span></div><b>가계부</b>■■■■■□□□</div>
+      <div class="ncard"><div class="mini"><span>🟨</span><span>⬜</span><span>⬜</span><span>⬜</span><span>◆</span><span>⬜</span><span>⬜</span><span>⬜</span><span>⬜</span></div><b>감정 기록</b>■■□□□□□□</div>
+    </div>
+    <div class="small" style="margin-top:3px">🟩 충분 · 🟨 조금 · ⬜ 아직 · 💤 오래 멈춤 · ⏸️ 쉬는 칸 · ✅ 미션 완료 · 🔴 기한 지남 · 🔥 세부 80% · 🏅 세부 100%</div>
+  </div></div>
+</div>
+<div class="cap">예시 화면 ③ 🗺️ 내 만다라트 › 9×9 보드 — 카드 1장 = 세부목표 1개, 카드 안 작은 칸 8개 = 실천항목</div>
+
+<div class="grid2">
+<div>
+<h3>탭 4개의 기능</h3>
+<table>
+  <tr><th>탭</th><th>하는 일</th></tr>
+  <tr><td>🗺️ 9×9 보드</td><td>9×9를 한 화면에. 기록하면 칸 색이 저절로 바뀌어요</td></tr>
+  <tr><td>✏️ 칸 편집</td><td>세부목표 표 + 실천항목 표. <b>여기 쓰면 보드와 🔥 오늘이 같이 바뀌어요</b></td></tr>
+  <tr><td>📅 기간 목표</td><td>타임라인 + 이번 분기·월 + 이번 주. 목표치를 넣으면 "남은 30쪽 → 하루 1.1쪽"처럼 자동 분해</td></tr>
+  <tr><td>🚀 프로젝트</td><td>진행 중 프로젝트 → 숫자 기준(KR) → 할 일 전체. 완료한 건 접어 둠</td></tr>
+</table>
+</div>
+<div>
+<h3>사용법</h3>
+<ol>
+  <li><b>칸 이름 바꾸기</b> — ✏️ 칸 편집 › 세부목표 표. 위치 1~9 (<b>5 = 가운데</b>).</li>
+  <li><b>실천항목 추가</b> — 실천항목 표의 그 세부목표 묶음에서 ＋ → 위치(1~8) · 유형 · 빈도 · 최소 행동.</li>
+  <li><b>지금 안 할 칸</b> — 활성 상태 = <b>쉬는 중</b> (⏸️, 달성률에서 빠짐).</li>
+  <li><b>이번 주 목표</b> — 📅 기간 목표 › ＋ → 단위 = 주 · 기간 시작 · 상위 목표 연결.</li>
+  <li><b>큰 일</b>(이사 · 시험 · 포트폴리오) — 🚀 프로젝트 › ＋ → KR 2~3개 → 할 일의 프로젝트 칸에 연결.</li>
+</ol>
+</div>
+</div>
+
+<!-- 돌아보기 -->
+<div class="room-head r-look"><span class="ic">🪞</span><div><div class="t">돌아보기</div><div class="m">매주 · 매달 · "잘 굴러가고 있나?" · 리뷰 · 재시작 · 비교를 한 방에</div></div></div>
+<p><b>목적</b> — 이전에 흩어져 있던 회고 · 습관 히트맵 · 재시작 센터 · 비교 대시보드를 한 방으로. <b>"주간 리뷰를 어떻게 하지?"가 체크리스트 4줄</b>로 바뀌어요.</p>
+
+<div class="shot">
+  <div class="chrome"><i></i><i></i><i></i>&nbsp; 굴러가는 만다라트 / 돌아보기</div>
+  <div class="body"><div class="page">
+    <div class="ttl">🪞 돌아보기</div>
+    <div class="callout br">👉 <b>지금 할 일</b> · 일요일엔 <b>🗓️ 이번 주</b> 탭 체크리스트 4줄만 따라 하세요 (15분).</div>
+    <div class="ntab"><span class="on">🗓️ 이번 주</span><span>📅 이번 달</span><span>🔄 다시 굴리기</span><span>📊 작년 vs 올해</span></div>
+    <div class="npane">
+      <div class="chk">☑ 이번 주 기록 · 히트맵 보기</div>
+      <div class="chk">☑ 💤 멈춘 칸 확인</div>
+      <div class="chk">☐ 메모함 비우기</div>
+      <div class="chk">☐ 다음 주 목표 1개 + 주간 회고 쓰기</div>
+      <div class="h3n">1 · 이번 주 기록 · 히트맵</div>
+      <table class="nt">
+        <tr><th>실천항목</th><th>최근 7일</th><th>이번 주</th><th>연속</th><th>상태</th></tr>
+        <tr><td>12시 전에 눕기</td><td>🟩🟩🟩🟩🟩⬜🟩</td><td>6/5</td><td>🔥 4일</td><td>🟩 충분</td></tr>
+        <tr><td>아침 스트레칭 15분</td><td>🟩⬜🟩⬜🟩⬜⬜</td><td>3/5</td><td>1일</td><td>🟨 조금</td></tr>
+        <tr><td>스쿼트 20개</td><td>⬜⬜⬜⬜⬜⬜⬜</td><td>0/3</td><td>—</td><td>💤 9일째</td></tr>
+      </table>
+      <div class="h3n">3 · 메모함 비우기</div>
+      <table class="nt"><tr><td>💡 출근길 오디오북 듣기</td><td><span class="tag t-y">💡 아이디어</span></td><td>☐ 처리</td></tr><tr><td>러닝화 할인 링크</td><td><span class="tag t-p">🔗 링크</span></td><td>☐ 처리</td></tr></table>
+    </div>
+  </div></div>
+</div>
+<div class="cap">예시 화면 ④ 🪞 돌아보기 › 이번 주 — 체크리스트 순서대로 아래 표가 이어져요</div>
+
+<div class="shot">
+  <div class="chrome"><i></i><i></i><i></i>&nbsp; 굴러가는 만다라트 / 돌아보기</div>
+  <div class="body"><div class="page">
+    <div class="ntab" style="margin-top:0"><span>🗓️ 이번 주</span><span>📅 이번 달</span><span class="on">🔄 다시 굴리기</span><span>📊 작년 vs 올해</span></div>
+    <div class="npane">
+      <div class="callout pk">🧯 <b>3분 재시작</b> · 지우면 0, 줄이면 다시 굴러가요 — ① 칸 고르기 ② 원래 문장은 이전 버전에 ③ 빈도·시간·최소 행동 줄이기 ④ 재시작일 = 오늘 ⑤ 이유 한 줄</div>
+      <div class="h3n">🚨 멈춘 칸</div>
+      <table class="nt">
+        <tr><th>실천항목</th><th>신호</th><th>이전 버전</th><th>줄인 문장</th><th>최소 행동</th></tr>
+        <tr><td>스쿼트</td><td>💤 9일째</td><td>매일 1시간 운동</td><td>주 3회 20분 홈트</td><td>스쿼트 5개</td></tr>
+        <tr><td>영어 단어</td><td>📉 목표의 30%</td><td>매일 단어 50개</td><td>매일 단어 15개</td><td>5개</td></tr>
+      </table>
+    </div>
+  </div></div>
+</div>
+<div class="cap">예시 화면 ⑤ 🪞 돌아보기 › 다시 굴리기 — 수식이 찾아낸 멈춘 칸을 지우지 않고 줄여서 다시 켜요</div>
+
+<table>
+  <tr><th style="width:20%">탭</th><th>기능</th><th style="width:30%">언제 · 어떻게</th></tr>
+  <tr><td>🗓️ 이번 주</td><td>체크리스트 4줄 · 실천항목 히트맵(최근 7일 · 연속 기록) · 최근 30일 · 세부목표 8 (💤 확인) · 정리할 메모 · 주간 회고</td><td><b>일요일 15분</b> — 위에서부터 체크하며 내려가기</td></tr>
+  <tr><td>📅 이번 달</td><td>월간 회고 + 📸 누적 달성률 스냅샷 · 분기·중간·최종 회고 · "언제 어떤 회고?" 표</td><td><b>월말 20분</b> — 월간 회고에 누적 달성률 적기 (내년 비교의 기준점)</td></tr>
+  <tr><td>🔄 다시 굴리기</td><td>🚨 멈춘 칸(💤 14일 · 📉 40% 미만) · ⏸️ 쉬는 칸 · 🔁 다시 시작한 칸 · 재설계 기록 · 줄이는 법 예시</td><td><b>무너졌을 때 3분</b> — 🔥 오늘에서 💤가 보이면</td></tr>
+  <tr><td>📊 작년 vs 올해</td><td>🏆 성적표 · ⚖️ 같은 시점 비교(작년 이맘때 31% → 지금 38%) · 월별 스냅샷 · 분야별 · 💌 작년의 교훈</td><td><b>분기 · 연말</b> — 끝난 만다라트는 지우지 말고 상태 = 보관</td></tr>
+</table>
+
+<!-- 판 짜기 -->
+<div class="room-head r-start"><span class="ic">🧭</span><div><div class="t">판 짜기</div><div class="m">처음 1번 · 3달마다 · "왜, 어디부터?" · 만다라트를 쓰기 전 4단계</div></div></div>
+<p><b>목적</b> — 생각 없이 64칸을 채우면 3주 만에 멈춰요. <b>작년에 왜 멈췄는지</b>에서 시작해, 지금 제일 비어 있는 영역을 찾고, <b>처음엔 2칸만</b> 켜게 해요. 이전의 라이프 디자인(6단계)과 작년 목표 해부를 4단계로 합쳤어요.</p>
+
+<div class="shot">
+  <div class="chrome"><i></i><i></i><i></i>&nbsp; 굴러가는 만다라트 / 판 짜기</div>
+  <div class="body"><div class="page">
+    <div class="ttl">🧭 판 짜기</div>
+    <div class="callout p">👉 <b>지금 할 일</b> · 처음이면 탭을 <b>1 → 4</b> 순서대로 (30분). 3달 뒤엔 <b>2번</b>만 다시.</div>
+    <div class="ntab"><span>1️⃣ 작년 해부</span><span class="on">2️⃣ 지금 점수</span><span>3️⃣ 만다라트</span><span>4️⃣ 첫 2칸</span></div>
+    <div class="npane">
+      <div class="callout y">✍️ <b>할 일 (10분)</b> · 8개 영역에 지금 점수(0~10) → 6개월 뒤 목표 점수 → 🔥 집중 영역이 뜬 줄을 이번 만다라트에 꼭 넣기</div>
+      <table class="nt">
+        <tr><th>영역</th><th>지금</th><th>목표</th><th>점수 바</th><th>격차</th></tr>
+        <tr><td>생활 · 환경</td><td>2</td><td>8</td><td>■■□□□□□□□□</td><td><span class="tag t-r">🔥 집중 영역</span></td></tr>
+        <tr><td>돈 · 경제</td><td>3</td><td>7</td><td>■■■□□□□□□□</td><td><span class="tag t-r">🔥 집중 영역</span></td></tr>
+        <tr><td>건강 · 체력</td><td>5</td><td>7</td><td>■■■■■□□□□□</td><td><span class="tag t-y">조금 더</span></td></tr>
+        <tr><td>관계 · 가족</td><td>8</td><td>8</td><td>■■■■■■■■□□</td><td><span class="tag t-g">✅ 만족</span></td></tr>
+      </table>
+    </div>
+  </div></div>
+</div>
+<div class="cap">예시 화면 ⑥ 🧭 판 짜기 › 2 지금 점수 — 점수를 적으면 점수 바와 🔥 집중 영역이 저절로 떠요</div>
+
+<table>
+  <tr><th style="width:18%">단계</th><th>할 일</th><th style="width:12%">시간</th><th style="width:30%">자동으로 되는 것</th></tr>
+  <tr><td>1 · 작년 해부</td><td>작년에 멈춘 목표 추가 → 실패 원인 체크 (설계 · 실행 · 환경) → 교훈 한 줄 · 다음 결정</td><td>10분</td><td>주원인 · 처방이 나오고, 교훈 카드는 돌아보기 › 작년 vs 올해에도 떠요</td></tr>
+  <tr><td>2 · 지금 점수</td><td>8개 영역 지금 점수 · 목표 점수</td><td>10분</td><td>점수 바 · 🔥 집중 영역 표시</td></tr>
+  <tr><td>3 · 만다라트</td><td>핵심 1 · 세부 8 (🔥 영역 넣기) · 실천항목 2~3개씩 → 내 만다라트 › 칸 편집에 쓰기</td><td>15분</td><td>9×9 보드 · 🔥 오늘 화면이 그려져요</td></tr>
+  <tr><td>4 · 첫 2칸</td><td>중요도 🔥 최우선은 <b>2개까지만</b> · 나머지 실천항목은 쉬는 중 · 유형(🔁 습관 · 🎯 미션 · 🧘 마음가짐)과 최소 행동 정하기</td><td>5분</td><td>🔥 오늘에는 활성 칸만 떠서 할 일이 확 줄어요</td></tr>
+</table>
+<div class="box b-gray">막막하면 → 📦 보관함 › <b>추천 라이브러리</b> (0원 실천항목 484개, 프리셋 12개)에서 골라 고쳐 쓰세요. 다 끝나면 "✅ 다 했으면 끝!" → 🔥 오늘 굴리기로.</div>
+
+<!-- 보관함 -->
+<div class="room-head r-box"><span class="ic">📦</span><div><div class="t">보관함</div><div class="m">필요할 때만 · 평소엔 닫아 두는 곳</div></div></div>
+<div class="grid2">
+<div>
+<table>
+  <tr><th>안에 있는 것</th><th>쓰는 때</th></tr>
+  <tr><td>💡 추천 라이브러리</td><td>빈칸이 막막할 때 (판 짜기 3단계에서 링크)</td></tr>
+  <tr><td>🗄️ 데이터베이스 · 템플릿 원본</td><td>원본 DB 12개 · 회고 질문 원본</td></tr>
+  <tr><td>📥 메모 · 📝 회고 · ✅ 기록 전체</td><td>지난 것을 찾아볼 때 · 📸 인증 사진</td></tr>
+  <tr><td>❓ 사용법</td><td>이 설명서의 "언제 무엇을" 표</td></tr>
+</table>
+</div>
+<div class="box b-warn small" style="color:#7f1d1d">
+  ⚠️ <b>원본 데이터베이스의 속성 이름은 바꾸지 마세요</b> — 수식이 깨져요. 새 속성 추가는 괜찮아요.<br>
+  ⚠️ 이름이 <b>필터용</b>인 칸은 뷰 필터 전용이라 지우면 안 돼요.
+</div>
+</div>
+
+<!-- ============ 4. 흐름 ============ -->
+<h2>4. 실제로 쓰는 흐름</h2>
+<table>
+  <tr><th style="width:15%">언제</th><th>할 일</th><th style="width:10%">시간</th></tr>
+  <tr><td><b>처음</b></td><td>🧭 판 짜기 1 → 4 → 끝나면 🔥 오늘 굴리기로</td><td>30분</td></tr>
+  <tr><td><b>매일</b></td><td>🔥 오늘 굴리기만 열기 → 가운데 칸 하기 → ✅ 한 줄 기록</td><td>1분</td></tr>
+  <tr><td><b>일요일</b></td><td>🪞 돌아보기 › 이번 주 → 체크리스트 4줄</td><td>15분</td></tr>
+  <tr><td><b>월말</b></td><td>🪞 돌아보기 › 이번 달 → 월간 회고 + 📸 스냅샷</td><td>20분</td></tr>
+  <tr><td><b>무너졌을 때</b></td><td>🔥 오늘 화면에 💤가 보이면 → 🪞 돌아보기 › 다시 굴리기</td><td>3분</td></tr>
+  <tr><td><b>3달마다</b></td><td>🧭 판 짜기 2단계만 다시 (점수 다시 매기기) → 필요하면 🗺️ 칸 편집</td><td>10분</td></tr>
+</table>
+
+<h3>예시 — 지수의 한 주</h3>
+<table>
+  <tr><th style="width:15%">요일</th><th>지수가 한 것</th><th style="width:34%">템플릿이 자동으로 한 것</th></tr>
+  <tr><td>월 아침</td><td>🔥 오늘 열기 → "🔥 오늘 꼭 · 12시 전에 눕기, 아침 스트레칭" 확인, ⭐ 이력서 수정 고르기</td><td>주 5회 목표를 남은 날로 나눠 오늘 할 것만 골라 줌</td></tr>
+  <tr><td>월 밤</td><td>✅ 기록 ＋ → "12시 전에 눕기" · 한 줄 일기 "일찍 누우니 아침이 가볍다 🙂"</td><td>① 칸이 🟩, 진행 바 ▲, 전체 페이스 🚀</td></tr>
+  <tr><td>수 (야근)</td><td>폰만 내려놓기 + <b>최소만 했음</b> 체크</td><td>최소도 1회로 쳐서 연속 기록이 안 끊김</td></tr>
+  <tr><td>토</td><td>④ 체력 칸이 💤 9일째인 걸 봄</td><td>💤 방치 경고, 다시 굴리기 목록에 자동으로 올라감</td></tr>
+  <tr><td>일</td><td>🪞 이번 주 체크리스트 → 스쿼트를 "매일 1시간" → "주 3회 20분, 최소 5개"로 줄임 → 주간 회고</td><td>재시작일 = 오늘부터 다시 계산, 재시작 이력에 남음</td></tr>
+</table>
+
+<!-- ============ 5. 기호 ============ -->
+<h2>5. 표시 기호 한눈에</h2>
+<table>
+  <tr><th style="width:18%">기호</th><th>뜻</th></tr>
+  <tr><td>🚀 / 👍 / ⚠️</td><td>페이스 = 달성률 − 시간 경과율 · 🚀 +5%p 이상 앞서감 · 👍 ±5%p 제 속도 · ⚠️ −5%p 이하 뒤처짐</td></tr>
+  <tr><td>🟩 / 🟨 / ⬜</td><td>칸 색 · 🟩 충분 (최근 7일, 주간 목표 80% 이상) · 🟨 조금 · ⬜ 아직</td></tr>
+  <tr><td>💤</td><td>오래 멈춤 · 주 1회 이상 습관은 14일, 월 1회 습관은 46일 기록 없음</td></tr>
+  <tr><td>📉</td><td>뒤처짐 · 해야 했던 횟수의 40% 미만</td></tr>
+  <tr><td>✅ / 🔴 / ⏸️</td><td>미션 완료 · 기한 지남 · 쉬는 칸 (달성률에서 빠짐)</td></tr>
+  <tr><td>🔥 / 🏅</td><td>도장 · 세부목표 80% / 100%</td></tr>
+  <tr><td>🔥 오늘 꼭 · 🙂 여유 · 🧘 떠올리기</td><td>오늘 할 몫의 순서 · 꼭 해야 하는 것 → 여유 있는 것 → 마음가짐</td></tr>
+</table>
+
+<h3>자주 묻는 것</h3>
+<table>
+  <tr><th style="width:34%">질문</th><th>답</th></tr>
+  <tr><td>예전 홈 · 습관 체크 · 할 일 페이지는?</td><td>모두 🔥 오늘 굴리기로 합쳐졌어요. 데이터는 원본 DB에 그대로 있어요.</td></tr>
+  <tr><td>모바일 보드는 어디 갔나요?</td><td>🔥 오늘 화면이 폰에서도 그대로 쓰여서 없앴어요. 노션 앱 즐겨찾기에 🔥 오늘을 넣으세요.</td></tr>
+  <tr><td>재시작 센터 · 비교 대시보드는?</td><td>🪞 돌아보기의 다시 굴리기 · 작년 vs 올해 탭이에요.</td></tr>
+  <tr><td>작년 목표 해부 · 라이프 디자인은?</td><td>🧭 판 짜기 1단계 · 2~4단계예요.</td></tr>
+  <tr><td>보드가 3열로 안 맞아요</td><td>페이지 ••• → 전체 너비 켜기. 그래도 어긋나면 9×9 보드 탭 아래 "보드가 3열로 안 맞으면" 토글의 한 뷰 보드를 쓰세요.</td></tr>
+</table>
+
+
+</body>
+</html>
