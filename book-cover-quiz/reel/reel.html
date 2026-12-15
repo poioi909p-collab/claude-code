@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Book Quiz Reel</title>
+<style>
+@font-face { font-family:"IBM Plex Sans KR"; font-weight:400; src:url("../fonts/IBMPlexSansKR-Regular.woff2") format("woff2"); }
+@font-face { font-family:"IBM Plex Sans KR"; font-weight:500; src:url("../fonts/IBMPlexSansKR-Medium.woff2") format("woff2"); }
+@font-face { font-family:"IBM Plex Sans KR"; font-weight:700; src:url("../fonts/IBMPlexSansKR-Bold.woff2") format("woff2"); }
+@font-face { font-family:"Instrument Serif"; font-style:normal; src:url("../fonts/InstrumentSerif-Regular.woff2") format("woff2"); }
+@font-face { font-family:"Instrument Serif"; font-style:italic; src:url("../fonts/InstrumentSerif-Italic.woff2") format("woff2"); }
+/* 릴스 한 장면 = 540x960 CSS px (2배로 찍어 1080x1920). 모든 움직임은 JS 시간표로 계산 (프레임 단위로 정확히 찍기 위해 CSS 애니메이션 없음) */
+:root { --bg:#121110; --text:#f3efe7; --muted:#8e8981; --coral:#f2472b; --sans:"IBM Plex Sans KR",sans-serif; --serif:"Instrument Serif",serif; }
+* { box-sizing:border-box; }
+html, body { margin:0; width:540px; height:960px; overflow:hidden; background:var(--bg); color:var(--text); font-family:var(--sans); letter-spacing:-.01em; }
+.scene { position:absolute; inset:0; opacity:0; }
+.grain { position:absolute; inset:0; pointer-events:none; z-index:50; opacity:.08; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.u { will-change:transform, opacity; }
+/* 0. 표지 */
+#s-title { background:radial-gradient(ellipse 80% 55% at 50% 30%, #ff7a5c, #f2472b 75%); color:#121110; }
+#s-title .cov { position:absolute; left:100px; right:100px; top:118px; height:430px; filter:drop-shadow(0 18px 26px rgba(18,17,16,.3)); }
+#s-title .txt { position:absolute; left:44px; right:44px; top:600px; }
+.ey { font-size:17px; font-weight:500; letter-spacing:.04em; }
+#s-title .mast { font-family:var(--serif); font-size:118px; line-height:.84; letter-spacing:-.045em; margin:8px 0 12px; }
+#s-title .mast i { font-style:italic; }
+#s-title h1 { margin:0; font-size:33px; font-weight:700; letter-spacing:-.05em; }
+/* 1. 규칙 */
+#s-rule { background:radial-gradient(ellipse 80% 60% at 50% 42%, #2a201b, #121110 75%); }
+#s-rule .wrap { position:absolute; left:44px; right:44px; top:260px; }
+#s-rule .ln { font-size:42px; font-weight:700; letter-spacing:-.05em; line-height:1.18; margin-bottom:34px; }
+#s-rule .ln b { display:block; font-family:var(--serif); font-style:italic; font-weight:400; font-size:40px; color:#f2472b; margin-bottom:6px; }
+#s-rule .ln .hl { box-shadow:inset 0 -14px 0 rgba(242,71,43,.35); }
+/* 2. 게임 화면 */
+#s-game { background:radial-gradient(ellipse 70% 55% at 50% 45%, color-mix(in srgb, var(--acc, #f2c500) 16%, transparent), transparent 72%), #121110; }
+#s-game .hd { position:absolute; left:44px; right:44px; top:96px; display:flex; align-items:baseline; justify-content:space-between; }
+#s-game .no { font-family:var(--serif); font-size:44px; line-height:1; }
+#s-game .no i { font-style:italic; color:var(--acc, #f2c500); margin-right:4px; }
+#s-game .no small { font-family:var(--sans); font-size:16px; color:var(--muted); margin-left:6px; }
+#s-game .nm { font-size:22px; font-weight:700; letter-spacing:-.04em; }
+#box { position:absolute; left:50px; right:50px; top:168px; height:600px; }
+#s-game .dots { position:absolute; left:0; right:0; top:800px; display:flex; justify-content:center; gap:10px; }
+#s-game .dots span { width:9px; height:9px; border-radius:50%; background:rgba(243,239,231,.16); }
+#s-game .dots span.on { background:var(--acc, #f2c500); }
+#s-game .dots span.cur { width:34px; border-radius:5px; background:var(--acc, #f2c500); }
+/* 라운드 카드 */
+#card { position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; justify-content:flex-end; padding:0 40px 250px; color:#121110; clip-path:inset(100% 0 0 0); }
+#card .ey { opacity:.65; }
+#card .num { font-family:var(--serif); font-size:230px; line-height:.8; letter-spacing:-.04em; margin:8px 0 22px; }
+#card .num i { font-style:italic; }
+#card .nm { font-size:46px; font-weight:700; letter-spacing:-.05em; }
+/* 3. 마지막 */
+#s-end { background:radial-gradient(ellipse 80% 55% at 50% 38%, #ff7a5c, #f2472b 75%); color:#121110; }
+#s-end .wrap { position:absolute; left:44px; right:44px; top:250px; }
+#s-end .q { font-size:96px; font-weight:700; letter-spacing:-.06em; line-height:1; }
+#s-end .sub { margin-top:22px; font-size:30px; font-weight:700; letter-spacing:-.05em; line-height:1.3; }
+#s-end .mast { margin-top:60px; font-family:var(--serif); font-size:64px; line-height:.9; }
+#s-end .mast i { font-style:italic; }
+#s-end .ey { margin-top:14px; opacity:.7; }
+</style>
+</head>
+<body>
+<div class="scene" id="s-title">
+  <div class="cov u" id="tcov"><div id="demo" style="position:absolute;inset:0"></div></div>
+  <div class="txt">
+    <div class="ey u" id="t1">2026 책사장 송년회</div>
+    <div class="mast u" id="t2"><i>Book</i> Quiz</div>
+    <h1 class="u" id="t3">표지 보고 책 제목 맞히기</h1>
+  </div>
+</div>
+<div class="scene" id="s-rule">
+  <div class="wrap">
+    <div class="ln u" id="r1"><b>1</b>책 표지를<br><span class="hl">일부러 바꿔 놨어요</span></div>
+    <div class="ln u" id="r2"><b>2</b>보이는 부분만 보고<br><span class="hl">맞혀 보세요</span></div>
+  </div>
+</div>
+<div class="scene" id="s-game">
+  <div class="hd"><div class="no" id="gno"></div><div class="nm" id="gnm"></div></div>
+  <div id="box"></div>
+  <div class="dots" id="gdots"></div>
+</div>
+<div class="scene" id="s-end">
+  <div class="wrap">
+    <div class="q u" id="e1">정답은?</div>
+    <div class="sub u" id="e2">2026 책사장 송년회에서<br>공개합니다</div>
+    <div class="mast u" id="e3"><i>Book</i> Quiz</div>
+    <div class="ey u" id="e4">표지 보고 책 제목 맞히기</div>
+  </div>
+</div>
+<div id="card"><div class="ey" id="cey"></div><div class="num" id="cnum"></div><div class="nm" id="cnm"></div></div>
+<div class="grain"></div>
+
+<script src="../cover-fx.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const k = (t, a, d) => clamp((t - a) / d, 0, 1);
+  const two = (n) => String(n).padStart(2, '0');
+
+  function makeDemoCover() {
+    const W = 600, H = 880, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#16424a'); bg.addColorStop(1, '#0a1c26');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    let seed = 7; const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(255,248,225,' + (0.25 + r() * 0.6) + ')'; g.beginPath(); g.arc(r() * W, r() * H * 0.62, 0.6 + r() * 1.8, 0, 7); g.fill(); }
+    const mg = g.createRadialGradient(410, 360, 10, 410, 360, 230); mg.addColorStop(0, 'rgba(255,236,180,.35)'); mg.addColorStop(1, 'rgba(255,236,180,0)');
+    g.fillStyle = mg; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#f6e7bd'; g.beginPath(); g.arc(410, 360, 112, 0, 7); g.fill();
+    g.fillStyle = 'rgba(200,170,110,.35)'; [[380, 330, 18], [440, 395, 12], [395, 410, 9]].forEach(([x, y, rr]) => { g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); });
+    const cols = ['#c8553d', '#f2a65a', '#3d7a74', '#e8d5b5', '#6b4e71', '#d98f6f', '#2f5d62', '#b8a07e'];
+    let x = 30; const shelfY = 690;
+    while (x < W - 40) { const bw = 22 + r() * 26, bh = 120 + r() * 70; g.fillStyle = cols[Math.floor(r() * cols.length)];
+      g.fillRect(x, shelfY - bh, bw, bh); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(x + 4, shelfY - bh + 14, bw - 8, 3); g.fillRect(x + 4, shelfY - 24, bw - 8, 3); x += bw + 3; }
+    g.fillStyle = '#3a2a1c'; g.fillRect(0, shelfY, W, 18); g.fillStyle = '#1d140d'; g.fillRect(0, shelfY + 18, W, H - shelfY - 18);
+    g.fillStyle = '#0b0b0d'; const cx = 170, cy = 548;
+    g.beginPath(); g.ellipse(cx, cy, 46, 38, 0, 0, 7); g.fill();
+    g.beginPath(); g.arc(cx + 30, cy - 42, 24, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(cx + 14, cy - 58); g.lineTo(cx + 18, cy - 82); g.lineTo(cx + 30, cy - 62); g.fill();
+    g.beginPath(); g.moveTo(cx + 34, cy - 62); g.lineTo(cx + 46, cy - 82); g.lineTo(cx + 50, cy - 56); g.fill();
+    g.lineWidth = 9; g.lineCap = 'round'; g.strokeStyle = '#0b0b0d'; g.beginPath(); g.moveTo(cx - 40, cy + 20); g.quadraticCurveTo(cx - 90, cy + 30, cx - 70, cy - 20); g.stroke();
+    g.textAlign = 'center'; g.fillStyle = '#f3efe7';
+    g.font = '700 76px "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif'; g.fillText('밤의 서점', W / 2, 150);
+    g.font = 'italic 30px "Instrument Serif", Georgia, serif'; g.fillStyle = 'rgba(243,239,231,.75)'; g.fillText('a bookstore at night', W / 2, 196);
+    g.font = '500 22px "IBM Plex Sans KR", sans-serif'; g.fillStyle = 'rgba(243,239,231,.8)'; g.fillText('북 퀴즈 예시 표지', W / 2, 800);
+    return c;
+  }
+
+
+  const ROUNDS = [
+    { src: '../covers/1.jpg', answer: '무서운 게 딱! 좋아!', author: '이구성', meta: 'ILB · 2002 · 딱이야 시리즈 1', accent: '#f2c500', ink: '#121110',
+      effect: 'shuffle', rnd: { layout: 'random' }, opts: { layout: 'frame', grid: 4, pos0: [14, 7, 13, 6, 11, 12, 0, 8, 2, 15, 3, 1, 5, 10, 4, 9], invSlots: [5, 6, 9, 10], finish: true },
+      regions: [{ x: 0.15, y: 0.245, w: 0.7, h: 0.37 }, { x: 0.02, y: 0.035, w: 0.31, h: 0.07 }] },
+    { src: '../covers/2.jpg', answer: '해리 포터와 마법사의 돌', author: 'J.K. 롤링', meta: '문학수첩 · 1999 · 1권 (구표지)', accent: '#e09a45', ink: '#121110',
+      // 고정: 바깥에서 해리 얼굴 쪽으로 원을 좁혀 오며, 체크무늬 리듬으로 열림. 제목 칸은 맨 마지막
+      effect: 'tiles', rnd: { random: true }, opts: { key: [{ x: 0.67, y: 0.5, r: 0.5 }], open: [0.14, 0.28, 0.44, 0.6], random: false, style: 'door', colors: { face: '#2a2018', face2: '#3b2c1e', line: 'rgba(224,154,69,0.5)', ink: '#e09a45', grout: '#0e0c0a' } },
+      regions: [{ x: 0.1, y: 0, w: 0.82, h: 0.25 }, { x: 0.27, y: 0.26, w: 0.52, h: 0.13 }, { x: 0.25, y: 0.845, w: 0.5, h: 0.045 }] },
+    { src: '../covers/3.jpg', answer: '지구 끝의 온실', author: '김초엽', meta: '자이언트북스 · 2021', accent: '#f19bb8', ink: '#121110',
+      // 고정: ① 양옆 화분 → ② 돔 꼭대기와 가장자리 → ③ 돔 한가운데 (제목·띠지 자리도 이때 닦이지만 글자는 가려짐)
+      effect: 'steam', rnd: { paths: null }, opts: { paths: [
+        [{ cx: 0.24, cy: 0.56, rx: 0.13, ry: 0.05 }, { cx: 0.78, cy: 0.63, rx: 0.13, ry: 0.05 }],
+        [{ cx: 0.5, cy: 0.36, rx: 0.15, ry: 0.04 }, { cx: 0.3, cy: 0.74, rx: 0.15, ry: 0.04 }, { cx: 0.72, cy: 0.44, rx: 0.12, ry: 0.04 }],
+        [{ cx: 0.5, cy: 0.56, rx: 0.2, ry: 0.06 }, { cx: 0.5, cy: 0.15, rx: 0.26, ry: 0.05 }, { cx: 0.5, cy: 0.86, rx: 0.26, ry: 0.04 }],
+      ] },
+      regions: [{ x: 0.2, y: 0.07, w: 0.6, h: 0.165 }, { x: 0.3, y: 0.79, w: 0.4, h: 0.05 }] },
+    { src: '../covers/4.jpg', answer: '물고기는 존재하지 않는다', author: '룰루 밀러', meta: '곰출판 · 2021 · 정지인 옮김', accent: '#48b07a', ink: '#121110',
+      // 고정: 빛이 빠르게 8자로 돌아다님. 힌트 1 오른쪽 아래(작은 빛, 물고기는 스치기만) → 2 왼쪽 절반 물고기 떼 → 3 가운데 큰 물고기 → 힌트 2 왼쪽 아래 물고기 떼 → 힌트 3 가운데 큰 물고기. 빛은 점점 커짐
+      effect: 'spotlight', rnd: { path: null }, opts: { path: 'eight', speed: 0.18, radius: [0.065, 0.105, 0.14], area: { x: 0.42, y: 0.58, w: 0.52, h: 0.38 },
+        paths: [{ x: 0.42, y: 0.58, w: 0.52, h: 0.38 }, { x: 0.04, y: 0.36, w: 0.5, h: 0.4 }, { x: 0.22, y: 0.3, w: 0.56, h: 0.32 }] },
+      regions: [{ x: 0.17, y: 0.05, w: 0.66, h: 0.27 }, { x: 0.28, y: 0.64, w: 0.44, h: 0.075 }, { x: 0.9, y: 0.45, w: 0.08, h: 0.17 }] },
+  ];;
+  const ACC = ROUNDS.map((r) => r.accent);
+  const LABEL = ROUNDS.map((r) => CoverFX.get(r.effect).label);
+
+  // ── 시간표 (초) ──
+  const TL = {
+    title: [0, 3.3], rule: [3.3, 6.4],
+    rounds: [  // [카드 시작, 게임 시작, 힌트 넘김 시각들..., 끝]
+      { card: 6.4, game: 7.7, steps: [9.3], end: 11.0 },
+      { card: 11.0, game: 12.3, steps: [13.3, 14.4], end: 15.6 },
+      { card: 15.6, game: 16.9, steps: [17.9, 19.0], end: 20.2 },
+      { card: 20.2, game: 21.5, steps: [23.2], end: 24.6 },
+    ],
+    end: [24.6, 28.5],
+  };
+  window.__DURATION = TL.end[1];
+
+  const demo = CoverFX.create('#demo', { padding: 0, duration: 650, regions: [{ x: 0.08, y: 0.08, w: 0.84, h: 0.18 }] });
+  const fx = CoverFX.create('#box', { padding: 0.01, duration: 1000 });
+  const events = [];
+  const at = (t, fn) => events.push({ t, fn, done: false });
+
+  // 첫 화면: 예시 표지 조각이 바로 서고 테두리부터 맞춰짐
+  at(0.0, () => demo.setEffect('shuffle', { layout: 'frame', grid: 4, finish: true, seed: 2026 }));
+  at(1.3, () => demo.next());
+  at(2.2, () => demo.next());
+  // 라운드: 카드가 화면을 다 덮은 뒤 장면 교체
+  TL.rounds.forEach((R, i) => {
+    const r = ROUNDS[i];
+    at(R.card + 0.55, () => {
+      fx.setOptions({ regions: r.regions, text: r.answer, protect: true });
+      fx.setImage(IMGS[i]);
+      fx.setEffect(r.effect, Object.assign({ seed: 2026 }, r.opts));
+      document.documentElement.style.setProperty('--acc', ACC[i]);
+      $('#gno').innerHTML = '<i>No.</i>' + two(i + 1) + '<small>/ 04</small>';
+      $('#gnm').textContent = LABEL[i];
+    });
+    at(R.game, () => fx.setEffect(r.effect, Object.assign({ seed: 2026 }, r.opts))); // 카드가 걷히는 순간 등장 연출 시작
+    R.steps.forEach((s) => at(s, () => fx.next()));
+  });
+
+  function cardStyle(t) {
+    const c = $('#card');
+    for (let i = 0; i < TL.rounds.length; i++) {
+      const R = TL.rounds[i];
+      if (t >= R.card && t < R.game + 0.5) {
+        c.style.background = ACC[i];
+        $('#cey').textContent = 'Round ' + two(i + 1) + ' / 04';
+        $('#cnum').innerHTML = '<i>No.</i>' + two(i + 1);
+        $('#cnm').textContent = LABEL[i];
+        const a = inOut(k(t, R.card, 0.5)), b = inOut(k(t, R.game - 0.05, 0.5));
+        c.style.clipPath = b > 0 ? `inset(0 0 ${b * 100}% 0)` : `inset(${(1 - a) * 100}% 0 0 0)`;
+        const ty = (s) => 30 * (1 - ease(k(t, R.card + s, 0.6)));
+        const op = (s) => ease(k(t, R.card + s, 0.5));
+        $('#cey').style.cssText = `opacity:${0.65 * op(0.25)}`;
+        $('#cnum').style.cssText = `opacity:${op(0.3)};transform:translateY(${ty(0.3)}px)`;
+        $('#cnm').style.cssText = `opacity:${op(0.48)};transform:translateY(${ty(0.48)}px)`;
+        return;
+      }
+    }
+    c.style.clipPath = 'inset(100% 0 0 0)';
+  }
+  const rise = (el, t, a, d) => { const e = ease(k(t, a, d || 0.7)); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 28}px)`; };
+
+  function render(t) {
+    for (const ev of events) if (!ev.done && t >= ev.t) { ev.done = true; ev.fn(); }
+    // 장면 보이기 (겹칠 때 짧게 크로스페이드)
+    const vis = (a, b, fi, fo) => Math.min(fi ? k(t, a, fi) : (t >= a ? 1 : 0), fo ? 1 - k(t, b - fo, fo) : (t < b ? 1 : 0));
+    $('#s-title').style.opacity = vis(TL.title[0], TL.title[1], 0, 0.35);
+    $('#s-rule').style.opacity = vis(TL.rule[0] - 0.35, TL.rule[1], 0.35, 0);
+    $('#s-game').style.opacity = t >= TL.rounds[0].card + 0.5 && t < TL.end[0] ? 1 : 0;
+    $('#s-end').style.opacity = vis(TL.end[0], TL.end[1] + 1, 0.4, 0);
+    rise($('#tcov'), t, 0.0, 0.8); rise($('#t1'), t, 0.25); rise($('#t2'), t, 0.4); rise($('#t3'), t, 0.6);
+    rise($('#r1'), t, TL.rule[0] + 0.1); rise($('#r2'), t, TL.rule[0] + 1.0);
+    rise($('#e1'), t, TL.end[0] + 0.3); rise($('#e2'), t, TL.end[0] + 0.75); rise($('#e3'), t, TL.end[0] + 1.3); rise($('#e4'), t, TL.end[0] + 1.45);
+    // 힌트 점
+    for (let i = 0; i < TL.rounds.length; i++) {
+      const R = TL.rounds[i];
+      if (t >= R.card + 0.55 && t < R.end + 0.6) {
+        let cur = 0; R.steps.forEach((s) => { if (t >= s) cur++; });
+        const S = fx.stages || 3;
+        let h = ''; for (let j = 0; j < S; j++) h += `<span class="${j < cur ? 'on' : j === cur ? 'cur' : ''}"></span>`;
+        $('#gdots').innerHTML = h;
+      }
+    }
+    cardStyle(t);
+  }
+
+  const IMGS = ROUNDS.map((r) => { const im = new Image(); im.src = r.src; return im; });
+  const DEMO_IMG = makeDemoCover;
+  let T0 = null;
+  function loop() {
+    if (T0 == null) T0 = performance.now();
+    render((performance.now() - T0) / 1000);
+    requestAnimationFrame(loop);
+  }
+  Promise.all([document.fonts.load('700 20px "IBM Plex Sans KR"'), document.fonts.load('italic 20px "Instrument Serif"'), document.fonts.load('20px "Instrument Serif"'), document.fonts.load('500 20px "IBM Plex Sans KR"'),
+    ...IMGS.map((im) => im.decode())]).then(() => demo.setImage(makeDemoCover())).then(() => {
+      window.__ready = true;
+      window.__start = () => { requestAnimationFrame(loop); };
+    });
+})();
+</script>
+</body>
+</html>
