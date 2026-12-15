@@ -20,11 +20,12 @@ html, body { margin:0; width:540px; height:960px; overflow:hidden; background:va
 /* 0. 표지 */
 #s-title { background:radial-gradient(ellipse 80% 55% at 50% 30%, #ff7a5c, #f2472b 75%); color:#121110; }
 #s-title .cov { position:absolute; left:100px; right:100px; top:118px; height:430px; filter:drop-shadow(0 18px 26px rgba(18,17,16,.3)); }
-#s-title .txt { position:absolute; left:44px; right:44px; top:600px; }
+#s-title .txt { position:absolute; left:44px; right:44px; top:585px; }
 .ey { font-size:17px; font-weight:500; letter-spacing:.04em; }
 #s-title .mast { font-family:var(--serif); font-size:118px; line-height:.84; letter-spacing:-.045em; margin:8px 0 12px; }
 #s-title .mast i { font-style:italic; }
-#s-title h1 { margin:0; font-size:33px; font-weight:700; letter-spacing:-.05em; }
+#s-title h1 { margin:0; font-size:29px; font-weight:700; letter-spacing:-.05em; line-height:1.3; }
+#s-title h1 span { box-shadow:inset 0 -12px 0 rgba(243,239,231,.45); }
 /* 1. 규칙 */
 #s-rule { background:radial-gradient(ellipse 80% 60% at 50% 42%, #2a201b, #121110 75%); }
 #s-rule .wrap { position:absolute; left:44px; right:44px; top:190px; }
@@ -89,7 +90,7 @@ html, body { margin:0; width:540px; height:960px; overflow:hidden; background:va
   <div class="txt">
     <div class="ey u" id="t1">2026 책사장 송년회</div>
     <div class="mast u" id="t2"><i>Book</i> Quiz</div>
-    <h1 class="u" id="t3">표지 보고 책 제목 맞히기</h1>
+    <h1 class="u" id="t3">송년회에서 했던 게임을 소개합니다<br><span>여러분도 맞혀 보세요!</span></h1>
   </div>
 </div>
 <div class="scene" id="s-rule">
@@ -165,10 +166,14 @@ html, body { margin:0; width:540px; height:960px; overflow:hidden; background:va
     { src: '../covers/1.jpg', answer: '무서운 게 딱! 좋아!', author: '이구성', meta: 'ILB · 2002 · 딱이야 시리즈 1', accent: '#f2c500', ink: '#121110',
       effect: 'shuffle', rnd: { layout: 'random' }, opts: { layout: 'frame', grid: 4, pos0: [14, 7, 13, 6, 11, 12, 0, 8, 2, 15, 3, 1, 5, 10, 4, 9], invSlots: [5, 6, 9, 10], finish: true },
       regions: [{ x: 0.15, y: 0.245, w: 0.7, h: 0.37 }, { x: 0.02, y: 0.035, w: 0.31, h: 0.07 }] },
-    { src: '../covers/2.jpg', answer: '해리 포터와 마법사의 돌', author: 'J.K. 롤링', meta: '문학수첩 · 1999 · 1권 (구표지)', accent: '#e09a45', ink: '#121110',
-      // 고정: 바깥에서 해리 얼굴 쪽으로 원을 좁혀 오며, 체크무늬 리듬으로 열림. 제목 칸은 맨 마지막
-      effect: 'tiles', rnd: { random: true }, opts: { key: [{ x: 0.67, y: 0.5, r: 0.5 }], open: [0.14, 0.28, 0.44, 0.6], random: false, style: 'door', colors: { face: '#2a2018', face2: '#3b2c1e', line: 'rgba(224,154,69,0.5)', ink: '#e09a45', grout: '#0e0c0a' } },
-      regions: [{ x: 0.1, y: 0, w: 0.82, h: 0.25 }, { x: 0.27, y: 0.26, w: 0.52, h: 0.13 }, { x: 0.25, y: 0.845, w: 0.5, h: 0.045 }] },
+    { src: '../covers/3.jpg', answer: '지구 끝의 온실', author: '김초엽', meta: '자이언트북스 · 2021', accent: '#f19bb8', ink: '#121110',
+      // 고정: ① 양옆 화분 → ② 돔 꼭대기와 가장자리 → ③ 돔 한가운데 (제목·띠지 자리도 이때 닦이지만 글자는 가려짐)
+      effect: 'steam', rnd: { paths: null }, opts: { paths: [
+        [{ cx: 0.24, cy: 0.56, rx: 0.13, ry: 0.05 }, { cx: 0.78, cy: 0.63, rx: 0.13, ry: 0.05 }],
+        [{ cx: 0.5, cy: 0.36, rx: 0.15, ry: 0.04 }, { cx: 0.3, cy: 0.74, rx: 0.15, ry: 0.04 }, { cx: 0.72, cy: 0.44, rx: 0.12, ry: 0.04 }],
+        [{ cx: 0.5, cy: 0.56, rx: 0.2, ry: 0.06 }, { cx: 0.5, cy: 0.15, rx: 0.26, ry: 0.05 }, { cx: 0.5, cy: 0.86, rx: 0.26, ry: 0.04 }],
+      ] },
+      regions: [{ x: 0.2, y: 0.07, w: 0.6, h: 0.165 }, { x: 0.3, y: 0.79, w: 0.4, h: 0.05 }] },
     { src: '../covers/4.jpg', answer: '물고기는 존재하지 않는다', author: '룰루 밀러', meta: '곰출판 · 2021 · 정지인 옮김', accent: '#48b07a', ink: '#121110',
       // 고정: 빛이 빠르게 8자로 돌아다님. 힌트 1 오른쪽 아래(작은 빛, 물고기는 스치기만) → 2 왼쪽 절반 물고기 떼 → 3 가운데 큰 물고기 → 힌트 2 왼쪽 아래 물고기 떼 → 힌트 3 가운데 큰 물고기. 빛은 점점 커짐
       effect: 'spotlight', rnd: { path: null }, opts: { path: 'eight', speed: 0.18, radius: [0.065, 0.105, 0.14], area: { x: 0.42, y: 0.58, w: 0.52, h: 0.38 },
@@ -180,13 +185,13 @@ html, body { margin:0; width:540px; height:960px; overflow:hidden; background:va
 
   // ── 시간표 (초) ──
   const TL = {
-    title: [0, 3.3], rule: [3.3, 7.2],
+    title: [0, 4.1], rule: [4.1, 8.0],
     rounds: [  // [카드 시작, 게임 시작, 힌트 넘김 시각들, 카운트다운 시작, 정답 공개, 끝]
-      { card: 7.2, game: 8.5, steps: [9.8, 11.0], cd: 12.0, reveal: 15.0, end: 17.8 },
-      { card: 17.8, game: 19.1, steps: [20.1, 21.1], cd: 22.1, reveal: 25.1, end: 27.9 },
-      { card: 27.9, game: 29.2, steps: [30.5], cd: 31.7, reveal: 34.7, end: 37.5 },
+      { card: 8.0, game: 9.3, steps: [10.6, 11.8], cd: 12.8, reveal: 15.8, end: 18.6 },
+      { card: 18.6, game: 19.9, steps: [20.9, 21.9], cd: 22.9, reveal: 25.9, end: 28.7 },
+      { card: 28.7, game: 30.0, steps: [31.3], cd: 32.5, reveal: 35.5, end: 38.3 },
     ],
-    end: [37.5, 41.5],
+    end: [38.3, 42.3],
   };
   window.__DURATION = TL.end[1];
 
