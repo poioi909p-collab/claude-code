@@ -1,0 +1,13 @@
+이 프로그램은 아래 오픈소스를 함께 배포합니다.
+
+1. Real-ESRGAN ncnn-vulkan 및 모델 (BSD 3-Clause License)
+   Copyright (c) 2021, Xintao Wang
+   https://github.com/xinntao/Real-ESRGAN
+   https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan
+
+2. FFmpeg (GPL v3, gyan.dev "essentials" 빌드)
+   https://ffmpeg.org  /  https://www.gyan.dev/ffmpeg/builds/
+   소스 코드: https://ffmpeg.org/download.html
+
+3. Pillow (MIT-CMU License)  https://python-pillow.org
+4. Python (PSF License)  https://www.python.org
