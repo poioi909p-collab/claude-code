@@ -10,6 +10,7 @@ const { chromium } = require('playwright');
   await p.goto('file://' + file);
   for (let i = 0; i < 200 && !(await p.evaluate(() => window.__ready === true)); i++) await new Promise(r => setTimeout(r, 100));
   const dur = await p.evaluate(() => window.__DURATION);
+  await p.clock.runFor(1500); // 예열: 준비 단계에서 건 효과의 등장 연출을 미리 돌려 둠 (타임라인은 __start부터)
   await p.evaluate(() => window.__start());
   const N = Math.round(dur * 30);
   const want = mode === 'sample' ? new Set([20, 75, 150, 215, 260, 330, 400, 470, 560, 640, 700, 800, 840]) : null;
